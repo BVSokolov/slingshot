@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=4 uid="uid://5wuwspx3bd5i"]
+
+[ext_resource type="PackedScene" uid="uid://dyec17tn0tr5x" path="res://src/scenes/TileGround/TileGround.tscn" id="1_2avcn"]
+[ext_resource type="PackedScene" uid="uid://cc65dhoc2d5yk" path="res://src/scenes/Player/Player.tscn" id="2_5llug"]
+[ext_resource type="PackedScene" uid="uid://syqjdlovbo8l" path="res://src/scenes/TileGround/TileGround_3.tscn" id="2_bb7lw"]
+[ext_resource type="PackedScene" uid="uid://bilaorkglmei7" path="res://src/scenes/TileGround/TileGround_5.tscn" id="3_4lipg"]
+[ext_resource type="PackedScene" uid="uid://cfotm8x6mvxxu" path="res://src/scenes/GravityArea/GravityArea.tscn" id="5_bb7lw"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_hk5by"]
+resource_name = "Tiles"
+scenes/1/scene = ExtResource("1_2avcn")
+scenes/2/scene = ExtResource("2_bb7lw")
+scenes/3/scene = ExtResource("3_4lipg")
+
+[sub_resource type="TileSet" id="TileSet_3ioa8"]
+sources/1 = SubResource("TileSetScenesCollectionSource_hk5by")
+
+[node name="Main" type="Node2D"]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAACAAAAAQAAAAAAAwD9/wAAAQAAAAAAAwAHAAAAAQAAAAAAAwD4/wAAAQAAAAAAAwD6//f/AQAAAAAAAwD1//f/AQAAAAAAAwAFAPf/AQAAAAAAAwAKAPf/AQAAAAAAAwAMAAAAAQAAAAAAAwARAAAAAQAAAAAAAwAWAAAAAQAAAAAAAwADAPb/AQAAAAAAAQADAPX/AQAAAAAAAQACAPT/AQAAAAAAAgD1//j/AQAAAAAAAQD1//n/AQAAAAAAAQD1//r/AQAAAAAAAQD1//v/AQAAAAAAAQD1//z/AQAAAAAAAQD1//3/AQAAAAAAAQD1//7/AQAAAAAAAQD1////AQAAAAAAAQD1/wAAAQAAAAAAAQD//+//AQAAAAAAAwD6/+//AQAAAAAAAwD1/+//AQAAAAAAAwAEAO//AQAAAAAAAwAJAO//AQAAAAAAAwARAPP/AQAAAAAAAwAWAPL/AQAAAAAAAwAZAAAAAQAAAAAAAQAZAP//AQAAAAAAAQAZAP7/AQAAAAAAAQAZAP3/AQAAAAAAAQAZAPz/AQAAAAAAAQAZAPv/AQAAAAAAAQAZAPr/AQAAAAAAAQAZAPn/AQAAAAAAAQAZAPj/AQAAAAAAAQAZAPf/AQAAAAAAAQAZAPb/AQAAAAAAAQAZAPX/AQAAAAAAAQAZAPT/AQAAAAAAAQAZAPP/AQAAAAAAAQAZAPL/AQAAAAAAAQAZAPH/AQAAAAAAAQAZAPD/AQAAAAAAAQAZAO//AQAAAAAAAQAZAO7/AQAAAAAAAQAZAO3/AQAAAAAAAQAZAOz/AQAAAAAAAQDw//f/AQAAAAAAAwDu/+7/AQAAAAAAAQDu/+//AQAAAAAAAQDu//D/AQAAAAAAAQDu//H/AQAAAAAAAQDu//L/AQAAAAAAAQDu//P/AQAAAAAAAQDu//T/AQAAAAAAAQDu//X/AQAAAAAAAQDu//b/AQAAAAAAAQDv/+7/AQAAAAAAAQDw/+7/AQAAAAAAAQDx/+7/AQAAAAAAAQDy/+7/AQAAAAAAAQAZAOv/AQAAAAAAAQAZAOr/AQAAAAAAAQAZAOn/AQAAAAAAAQAZAOj/AQAAAAAAAQAZAOf/AQAAAAAAAQAZAOb/AQAAAAAAAQAZAOX/AQAAAAAAAQAZAOT/AQAAAAAAAQAZAOP/AQAAAAAAAQAZAOL/AQAAAAAAAQAZAOH/AQAAAAAAAQAZAOD/AQAAAAAAAQAZAN//AQAAAAAAAQDu/+3/AQAAAAAAAQDu/+z/AQAAAAAAAQDu/+v/AQAAAAAAAQDu/+r/AQAAAAAAAQDu/+n/AQAAAAAAAQDu/+j/AQAAAAAAAQDu/+f/AQAAAAAAAQDu/+b/AQAAAAAAAQDu/+X/AQAAAAAAAQDu/+T/AQAAAAAAAQDu/+P/AQAAAAAAAQDu/+L/AQAAAAAAAQDu/+H/AQAAAAAAAQDu/+D/AQAAAAAAAQDu/9//AQAAAAAAAQDu/97/AQAAAAAAAQDu/93/AQAAAAAAAQDu/9z/AQAAAAAAAQDu/9v/AQAAAAAAAQA=")
+tile_set = SubResource("TileSet_3ioa8")
+
+[node name="GravityArea" parent="." instance=ExtResource("5_bb7lw")]
+position = Vector2(239, -103.00001)
+scale = Vector2(0.39419273, 1.1015043)
+
+[node name="GravityArea_2" parent="." instance=ExtResource("5_bb7lw")]
+position = Vector2(-60.000004, -166)
+scale = Vector2(0.83797336, 0.2626113)
+gravity_point_center = Vector2(1, 2)
+gravity_direction = Vector2(1, 2)
+
+[node name="Player" parent="." instance=ExtResource("2_5llug")]
+position = Vector2(0, -11)

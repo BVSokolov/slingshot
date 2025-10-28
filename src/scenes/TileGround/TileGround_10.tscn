@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2siko70ytdlw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8w78c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ki2h4"]
+
+[node name="TileGround" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_8w78c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+scale = Vector2(8, 0.8)
+shape = SubResource("RectangleShape2D_ki2h4")

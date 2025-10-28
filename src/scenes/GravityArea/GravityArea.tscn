@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfotm8x6mvxxu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnqkv"]
+size = Vector2(150, 158)
+
+[node name="GravityArea" type="Area2D"]
+gravity_space_override = 3
+gravity_point_center = Vector2(0, -1)
+gravity_direction = Vector2(0, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gnqkv")
+debug_color = Color(0.4847328, 0.5195151, 0.7306925, 0.41960785)

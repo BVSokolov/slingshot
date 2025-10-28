@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://byy2hjducxivh"]
+
+[ext_resource type="PackedScene" uid="uid://cc65dhoc2d5yk" path="res://src/scenes/Player/Player.tscn" id="1_g3rvm"]
+[ext_resource type="PackedScene" uid="uid://dyec17tn0tr5x" path="res://src/scenes/TileGround/TileGround.tscn" id="2_pm3ei"]
+[ext_resource type="PackedScene" uid="uid://yc3dynf0a8m7" path="res://src/scenes/FinishArea/FinishArea.tscn" id="3_pm3ei"]
+
+[node name="Level_1" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_g3rvm")]
+position = Vector2(0, -23)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="TileGround" parent="Ground" instance=ExtResource("2_pm3ei")]
+position = Vector2(284.00003, 0)
+scale = Vector2(39.079998, 1)
+
+[node name="TileGround_2" parent="Ground" instance=ExtResource("2_pm3ei")]
+position = Vector2(284, -812)
+scale = Vector2(39.079998, 1)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="TileGround" parent="Walls" instance=ExtResource("2_pm3ei")]
+position = Vector2(-38.999996, -406)
+scale = Vector2(1, 51.760002)
+
+[node name="TileGround_3" parent="Walls" instance=ExtResource("2_pm3ei")]
+position = Vector2(156, -92.00001)
+scale = Vector2(1, 10.519999)
+
+[node name="TileGround_4" parent="Walls" instance=ExtResource("2_pm3ei")]
+position = Vector2(219, -164)
+scale = Vector2(1, 19.359999)
+
+[node name="TileGround_2" parent="Walls" instance=ExtResource("2_pm3ei")]
+position = Vector2(604, -406.00003)
+scale = Vector2(1, 51.760002)
+
+[node name="FinishArea" parent="." instance=ExtResource("3_pm3ei")]
+position = Vector2(509, -18)

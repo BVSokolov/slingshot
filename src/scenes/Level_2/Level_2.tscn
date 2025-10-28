@@ -1,0 +1,104 @@
+[gd_scene load_steps=5 format=3 uid="uid://dyvbei227u1e1"]
+
+[ext_resource type="PackedScene" uid="uid://cc65dhoc2d5yk" path="res://src/scenes/Player/Player.tscn" id="1_dp81o"]
+[ext_resource type="PackedScene" uid="uid://dyec17tn0tr5x" path="res://src/scenes/TileGround/TileGround.tscn" id="2_7qe5a"]
+[ext_resource type="PackedScene" uid="uid://cfotm8x6mvxxu" path="res://src/scenes/GravityArea/GravityArea.tscn" id="3_7qe5a"]
+[ext_resource type="PackedScene" uid="uid://yc3dynf0a8m7" path="res://src/scenes/FinishArea/FinishArea.tscn" id="3_h00dh"]
+
+[node name="Level_2" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_dp81o")]
+position = Vector2(0, -23)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="TileGround" parent="Ground" instance=ExtResource("2_7qe5a")]
+position = Vector2(284.00003, 0)
+scale = Vector2(39.079998, 1)
+
+[node name="TileGround_2" parent="Ground" instance=ExtResource("2_7qe5a")]
+position = Vector2(284, -812)
+scale = Vector2(39.079998, 1)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="TileGround" parent="Walls" instance=ExtResource("2_7qe5a")]
+position = Vector2(-38.999996, -406)
+scale = Vector2(1, 51.760002)
+
+[node name="TileGround_2" parent="Walls" instance=ExtResource("2_7qe5a")]
+position = Vector2(604, -406.00003)
+scale = Vector2(1, 51.760002)
+
+[node name="Spiral" type="Node2D" parent="."]
+
+[node name="Ground" type="Node2D" parent="Spiral"]
+
+[node name="TileGround_6" parent="Spiral/Ground" instance=ExtResource("2_7qe5a")]
+position = Vector2(373.00003, -326)
+scale = Vector2(20.200005, 1)
+
+[node name="TileGround_8" parent="Spiral/Ground" instance=ExtResource("2_7qe5a")]
+position = Vector2(290.99997, -629)
+scale = Vector2(20.200005, 1)
+
+[node name="TileGround_7" parent="Spiral/Ground" instance=ExtResource("2_7qe5a")]
+position = Vector2(332.00003, -444)
+scale = Vector2(15, 1)
+
+[node name="TileGround_9" parent="Spiral/Ground" instance=ExtResource("2_7qe5a")]
+position = Vector2(58, -444)
+scale = Vector2(10.76, 1)
+
+[node name="Walls" type="Node2D" parent="Spiral"]
+
+[node name="TileGround_3" parent="Spiral/Walls" instance=ExtResource("2_7qe5a")]
+position = Vector2(156, -79.00001)
+scale = Vector2(1, 8.999998)
+
+[node name="TileGround_5" parent="Spiral/Walls" instance=ExtResource("2_7qe5a")]
+position = Vector2(156, -369)
+scale = Vector2(1, 10.519999)
+
+[node name="TileGround_6" parent="Spiral/Walls" instance=ExtResource("2_7qe5a")]
+position = Vector2(443, -537)
+scale = Vector2(1, 10.519999)
+
+[node name="TileGround_4" parent="Spiral/Walls" instance=ExtResource("2_7qe5a")]
+position = Vector2(219, -164)
+scale = Vector2(1, 19.359999)
+
+[node name="GravityAreas" type="Node2D" parent="Spiral"]
+
+[node name="GravityArea" parent="Spiral/GravityAreas" instance=ExtResource("3_7qe5a")]
+position = Vector2(187, -202.00003)
+scale = Vector2(0.32000184, 1.8799982)
+gravity_point_center = Vector2(0.1, -0.4)
+gravity_direction = Vector2(0.1, -0.4)
+
+[node name="GravityArea_2" parent="Spiral/GravityAreas" instance=ExtResource("3_7qe5a")]
+position = Vector2(329, -385.99997)
+scale = Vector2(2.2000031, 0.6399969)
+gravity_point_center = Vector2(1, -0.1)
+gravity_direction = Vector2(1, -0.1)
+
+[node name="GravityArea_3" parent="Spiral/GravityAreas" instance=ExtResource("3_7qe5a")]
+position = Vector2(524, -524)
+scale = Vector2(0.9600019, 2.3999996)
+gravity_point_center = Vector2(0, -0.4)
+gravity_direction = Vector2(0, -0.4)
+
+[node name="GravityArea_5" parent="Spiral/GravityAreas" instance=ExtResource("3_7qe5a")]
+position = Vector2(141, -537)
+scale = Vector2(2.200001, 1.0400021)
+gravity_point_center = Vector2(1, -0.4)
+gravity_direction = Vector2(1, -0.4)
+
+[node name="GravityArea_4" parent="Spiral/GravityAreas" instance=ExtResource("3_7qe5a")]
+position = Vector2(338.00003, -722)
+scale = Vector2(3.4000027, 0.9599968)
+gravity_point_center = Vector2(-1, -0.2)
+gravity_direction = Vector2(-1, -0.2)
+
+[node name="FinishArea" parent="." instance=ExtResource("3_h00dh")]
+position = Vector2(397, -464)

@@ -1,0 +1,95 @@
+[gd_scene load_steps=4 format=3 uid="uid://b0asx3107vuw4"]
+
+[ext_resource type="PackedScene" uid="uid://cc65dhoc2d5yk" path="res://src/scenes/Player/Player.tscn" id="1_qh454"]
+[ext_resource type="PackedScene" uid="uid://dyec17tn0tr5x" path="res://src/scenes/TileGround/TileGround.tscn" id="2_ut7pv"]
+[ext_resource type="PackedScene" uid="uid://cfotm8x6mvxxu" path="res://src/scenes/GravityArea/GravityArea.tscn" id="3_qkq2p"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_qh454")]
+
+[node name="Floor_1" type="Node2D" parent="."]
+
+[node name="Ground" type="Node2D" parent="Floor_1"]
+
+[node name="TileGround" parent="Floor_1/Ground" instance=ExtResource("2_ut7pv")]
+position = Vector2(0, 20)
+scale = Vector2(13.320002, 1)
+
+[node name="TileGround_3" parent="Floor_1/Ground" instance=ExtResource("2_ut7pv")]
+position = Vector2(-41, -92)
+scale = Vector2(8.160002, 1)
+
+[node name="TileGround_4" parent="Floor_1/Ground" instance=ExtResource("2_ut7pv")]
+position = Vector2(42.000004, -166)
+scale = Vector2(8.160002, 1)
+
+[node name="TileGround_5" parent="Floor_1/Ground" instance=ExtResource("2_ut7pv")]
+position = Vector2(-4, -234)
+scale = Vector2(8.160002, 1)
+
+[node name="TileGround_6" parent="Floor_1/Ground" instance=ExtResource("2_ut7pv")]
+position = Vector2(45, -309)
+scale = Vector2(7.640003, 1)
+
+[node name="TileGround_7" parent="Floor_1/Ground" instance=ExtResource("2_ut7pv")]
+position = Vector2(19, -402)
+scale = Vector2(7.6000013, 1)
+
+[node name="TileGround_8" parent="Floor_1/Ground" instance=ExtResource("2_ut7pv")]
+position = Vector2(1, -445)
+scale = Vector2(7.6000013, 1)
+
+[node name="TileGround_9" parent="Floor_1/Ground" instance=ExtResource("2_ut7pv")]
+position = Vector2(72, -479)
+scale = Vector2(4.4, 1)
+
+[node name="TileGround_10" parent="Floor_1/Ground" instance=ExtResource("2_ut7pv")]
+position = Vector2(-54, -497)
+scale = Vector2(6.8400025, 2.6399999)
+
+[node name="TileGround_2" parent="Floor_1/Ground" instance=ExtResource("2_ut7pv")]
+position = Vector2(0, -649)
+scale = Vector2(13.320002, 1)
+
+[node name="Walls" type="Node2D" parent="Floor_1"]
+
+[node name="TileGround" parent="Floor_1/Walls" instance=ExtResource("2_ut7pv")]
+position = Vector2(-116, -314)
+scale = Vector2(1, 42.879997)
+
+[node name="TileGround_2" parent="Floor_1/Walls" instance=ExtResource("2_ut7pv")]
+position = Vector2(116, -314)
+scale = Vector2(1, 42.879997)
+
+[node name="GravityFields" type="Node2D" parent="Floor_1"]
+
+[node name="GravityArea" parent="Floor_1/GravityFields" instance=ExtResource("3_qkq2p")]
+position = Vector2(84, -252)
+scale = Vector2(0.22682501, 0.5571707)
+gravity_point_center = Vector2(-1, 1)
+gravity_direction = Vector2(-1, 1)
+
+[node name="GravityArea_3" parent="Floor_1/GravityFields" instance=ExtResource("3_qkq2p")]
+position = Vector2(89, -445)
+scale = Vector2(0.22682501, 0.0771707)
+gravity_point_center = Vector2(-3, 0)
+gravity_direction = Vector2(-3, 0)
+
+[node name="GravityArea_4" parent="Floor_1/GravityFields" instance=ExtResource("3_qkq2p")]
+position = Vector2(89, -459)
+scale = Vector2(0.22682501, 0.0771707)
+gravity_point_center = Vector2(3, 0)
+gravity_direction = Vector2(3, 0)
+
+[node name="GravityArea_2" parent="Floor_1/GravityFields" instance=ExtResource("3_qkq2p")]
+position = Vector2(-77, -416)
+scale = Vector2(0.38682503, 0.67716944)
+gravity_point_center = Vector2(1, -1)
+gravity_direction = Vector2(1, -1)
+
+[node name="GravityArea_5" parent="Floor_1/GravityFields" instance=ExtResource("3_qkq2p")]
+position = Vector2(-77, -280)
+scale = Vector2(0.38682503, 0.5971694)
+gravity_point_center = Vector2(-1, 2)
+gravity_direction = Vector2(-1, 2)

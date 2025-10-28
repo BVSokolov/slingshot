@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://baydyjo6tqn0i"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_reghw"]
+friction = 0.1
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnqkv"]
+size = Vector2(150, 158)
+
+[node name="BounceArea" type="StaticBody2D"]
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_reghw")
+constant_linear_velocity = Vector2(0, -100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gnqkv")
+debug_color = Color(0.9282622, 0.25573283, 0.18109813, 0.41960785)

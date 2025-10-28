@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://cc65dhoc2d5yk"]
+
+[ext_resource type="Script" uid="uid://64pwwdmeqr5f" path="res://src/scenes/Player/Player.gd" id="1_icvja"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_dct3b"]
+friction = 0.6
+bounce = 0.4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_icvja"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_icvja"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_41myv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dct3b"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yifjk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i1tti"]
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_icvja")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_dct3b")
+gravity_scale = 0.7
+center_of_mass_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+shape = SubResource("RectangleShape2D_icvja")
+
+[node name="Camera2D" type="Camera2D" parent="RigidBody2D"]
+zoom = Vector2(1.5, 1.5)
+limit_enabled = false
+limit_left = -250
+limit_top = -250
+limit_right = 250
+limit_bottom = 250
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.1
+drag_right_margin = 0.1
+editor_draw_drag_margin = true
+
+[node name="Button" type="Button" parent="RigidBody2D"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -17.0
+offset_right = 19.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_icvja")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_41myv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_dct3b")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_yifjk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_i1tti")
+
+[node name="Line2D" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0)
+default_color = Color(1, 0.26666668, 0.27450982, 1)
+
+[connection signal="button_down" from="RigidBody2D/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="RigidBody2D/Button" to="." method="_on_button_button_up"]
