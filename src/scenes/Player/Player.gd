@@ -71,8 +71,11 @@ func _on_button_button_up() -> void:
 
 	impulse_count += 1
 	var impulse_vec = _get_impulse_vec2()
+	var torque_impulse = impulse_vec.length()
+	if impulse_vec.x < 0:
+		torque_impulse *= -1
 	$RigidBody2D.apply_central_impulse(impulse_vec * FORCE_RAW_MULTIPLIER)
-	$RigidBody2D.apply_torque_impulse(impulse_vec.length())
+	$RigidBody2D.apply_torque_impulse(torque_impulse)
 
 	if impulse_count >= MAX_IMPULSE_COUNT:
 		$RigidBody2D/Button.disabled = true
