@@ -1,12 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://cc65dhoc2d5yk"]
+[gd_scene load_steps=8 format=3 uid="uid://cc65dhoc2d5yk"]
 
 [ext_resource type="Script" uid="uid://64pwwdmeqr5f" path="res://src/scenes/Player/Player.gd" id="1_icvja"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_dct3b"]
 friction = 0.6
 bounce = 0.4
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_icvja"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_icvja"]
 
@@ -24,11 +22,12 @@ script = ExtResource("1_icvja")
 [node name="RigidBody2D" type="RigidBody2D" parent="."]
 collision_mask = 2
 physics_material_override = SubResource("PhysicsMaterial_dct3b")
-gravity_scale = 0.7
+gravity_scale = 0.6
 center_of_mass_mode = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
-shape = SubResource("RectangleShape2D_icvja")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D"]
+rotation = -1.5707964
+polygon = PackedVector2Array(10, 0, 3.09, 9.511, -8.09, 5.878, -8.09, -5.878, 3.09, -9.511)
 
 [node name="Camera2D" type="Camera2D" parent="RigidBody2D"]
 zoom = Vector2(1.5, 1.5)

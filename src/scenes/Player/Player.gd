@@ -10,6 +10,7 @@ const MAX_IMPULSE_COUNT :int = 2
 var impulse_count :int = 0
 var impulse_count_reset_timer :float = 0
 
+
 func _get_charge_force() -> float:
 	var charge_vec = $RigidBody2D.global_position - get_global_mouse_position()
 	return charge_vec.length()
@@ -46,7 +47,8 @@ func _physics_process(_delta: float) -> void:
 		if impulse_count_reset_timer > 0.25:
 			impulse_count = 0
 			$RigidBody2D/Button.disabled = false
-			$RigidBody2D/CollisionShape2D.set("debug_color", Color.DODGER_BLUE)
+			$RigidBody2D/CollisionPolygon2D.set("modulate", Color.DODGER_BLUE)
+			$RigidBody2D/CollisionPolygon2D.set("self_modulate", Color.DODGER_BLUE)
 	else:
 		impulse_count_reset_timer = 0
 
@@ -68,12 +70,14 @@ func _on_button_button_up() -> void:
 		return
 
 	impulse_count += 1
-	var impulse_vec = _get_impulse_vec2() * FORCE_RAW_MULTIPLIER
-	$RigidBody2D.apply_central_impulse(impulse_vec)
+	var impulse_vec = _get_impulse_vec2()
+	$RigidBody2D.apply_central_impulse(impulse_vec * FORCE_RAW_MULTIPLIER)
+	$RigidBody2D.apply_torque_impulse(impulse_vec.length())
 
 	if impulse_count >= MAX_IMPULSE_COUNT:
 		$RigidBody2D/Button.disabled = true
-		$RigidBody2D/CollisionShape2D.set("debug_color", Color.INDIAN_RED)
+		$RigidBody2D/CollisionPolygon2D.set("modulate", Color.INDIAN_RED)
+		$RigidBody2D/CollisionPolygon2D.set("self_modulate", Color.INDIAN_RED)
 
 func _on_button_button_down() -> void:
 	is_charging = true
